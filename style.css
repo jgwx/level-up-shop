@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LevelUp GameShop</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#020617;
+padding:25px;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+}
+
+nav{
+background:#111827;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#22c55e;
+}
+
+.container{
+padding:40px;
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+text-align:center;
+position:relative;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #22c55e;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-size:20px;
+margin:8px 0;
+}
+
+.oldprice{
+text-decoration:line-through;
+color:#aaa;
+font-size:14px;
+}
+
+.discount{
+position:absolute;
+top:10px;
+left:10px;
+background:red;
+padding:4px 8px;
+border-radius:6px;
+font-size:12px;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:10px 20px;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+footer{
+margin-top:40px;
+background:#020617;
+padding:20px;
+text-align:center;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+🎮 LevelUp GameShop
+</header>
+
+<nav>
+<a href="#">Главная</a>
+<a href="#popular">Популярные</a>
+<a href="#sale">Скидки</a>
+</nav>
+
+<div class="container">
+
+<h2 id="popular">🔥 Популярные игры</h2>
+
+<div class="games">
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg">
+<h3>Cyberpunk 2077</h3>
+<div class="price">$39</div>
+<button onclick="buy('Cyberpunk 2077')">Купить</button>
+</div>
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg">
+<h3>GTA V</h3>
+<div class="price">$19</div>
+<button onclick="buy('GTA V')">Купить</button>
+</div>
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rs4.jpg">
+<h3>Elden Ring</h3>
+<div class="price">$49</div>
+<button onclick="buy('Elden Ring')">Купить</button>
+</div>
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2l7z.jpg">
+<h3>Call of Duty</h3>
+<div class="price">$59</div>
+<button onclick="buy('Call of Duty')">Купить</button>
+</div>
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1x9w.jpg">
+<h3>Red Dead Redemption 2</h3>
+<div class="price">$44</div>
+<button onclick="buy('RDR2')">Купить</button>
+</div>
+
+<div class="card">
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2o1x.jpg">
+<h3>Assassin's Creed Valhalla</h3>
+<div class="price">$35</div>
+<button onclick="buy('AC Valhalla')">Купить</button>
+</div>
+
+</div>
+
+<h2 id="sale">💸 Скидки</h2>
+
+<div class="games">
+
+<div class="card">
+<div class="discount">-50%</div>
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg">
+<h3>GTA V</h3>
+<div class="oldprice">$39</div>
+<div class="price">$19</div>
+<button onclick="buy('GTA V')">Купить</button>
+</div>
+
+<div class="card">
+<div class="discount">-40%</div>
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg">
+<h3>Cyberpunk 2077</h3>
+<div class="oldprice">$65</div>
+<div class="price">$39</div>
+<button onclick="buy('Cyberpunk 2077')">Купить</button>
+</div>
+
+<div class="card">
+<div class="discount">-35%</div>
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1rs4.jpg">
+<h3>Elden Ring</h3>
+<div class="oldprice">$75</div>
+<div class="price">$49</div>
+<button onclick="buy('Elden Ring')">Купить</button>
+</div>
+
+<div class="card">
+<div class="discount">-60%</div>
+<img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1x9w.jpg">
+<h3>Red Dead Redemption 2</h3>
+<div class="oldprice">$60</div>
+<div class="price">$24</div>
+<button onclick="buy('RDR2')">Купить</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 LevelUp GameShop
+</footer>
+
+<script>
+
+function buy(game){
+alert("Игра добавлена в корзину: " + game);
+}
+
+</script>
+
+</body>
+</html>
